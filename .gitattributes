@@ -1,0 +1,3 @@
+# Exclude test artifacts from git stats
+playwright-report/** linguist-generated=true
+test-results/** linguist-generated=true

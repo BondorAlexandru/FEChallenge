@@ -1,0 +1,28 @@
+/**
+ * Global CSS Reset and Base Styles
+ * Provides consistent baseline styles across all browsers
+ */
+
+/* Box model reset for consistent sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base styles for html and body */
+html,
+body {
+  font-family: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #1A1A1A;
+  color: #FFFFFF;
+}
+
+/* Ensure full viewport height for the Next.js root */
+#__next {
+  min-height: 100vh;
+}
