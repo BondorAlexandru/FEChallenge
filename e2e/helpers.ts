@@ -28,7 +28,9 @@ export const getExpectedCounts = (): {
 
   return {
     all: sportsData.length,
-    result: sportsData.filter((m: any) => m.status.type === 'finished').length,
+    result: sportsData.filter((m: any) =>
+      m.status.type === 'finished' || m.status.type === 'canceled'
+    ).length,
     live: sportsData.filter((m: any) => m.status.type === 'inprogress').length,
     upcoming: sportsData.filter((m: any) => m.status.type === 'notstarted').length,
   };

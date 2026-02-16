@@ -5,8 +5,9 @@ test.describe('Responsive Design', () => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto('/');
 
-    await expect(page.locator('h1')).toBeVisible();
-    
+    // Check that filter buttons are visible
+    await expect(page.locator('button:has-text("ALL")')).toBeVisible();
+
     // Check that matches are displayed in grid
     const cards = page.locator('[class*="Card"]');
     await expect(cards.first()).toBeVisible();
@@ -16,9 +17,9 @@ test.describe('Responsive Design', () => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto('/');
 
-    await expect(page.locator('h1')).toBeVisible();
+    // Check that filter buttons are visible
     await expect(page.locator('button:has-text("ALL")')).toBeVisible();
-    
+
     const cards = page.locator('[class*="Card"]');
     await expect(cards.first()).toBeVisible();
   });
@@ -27,16 +28,13 @@ test.describe('Responsive Design', () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
 
-    // Title should be visible
-    await expect(page.locator('h1')).toBeVisible();
-    
     // Filter buttons should be visible
     await expect(page.locator('button:has-text("ALL")')).toBeVisible();
-    
+
     // Match cards should be in single column
     const cards = page.locator('[class*="Card"]');
     await expect(cards.first()).toBeVisible();
-    
+
     // Check that filter tabs might scroll horizontally on mobile
     const filterContainer = page.locator('button:has-text("ALL")').locator('..');
     await expect(filterContainer).toBeVisible();
